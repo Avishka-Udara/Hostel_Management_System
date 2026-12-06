@@ -37,6 +37,10 @@ class AuthServiceProvider extends ServiceProvider
 
             return $user->is_permission == '2';
         });
+
+        Gate::define('isStaff', function ($user) {
+            return in_array((string) $user->is_permission, ['1', '2'], true);
+        });
         
     }
 }

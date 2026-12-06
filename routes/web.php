@@ -21,8 +21,10 @@ Auth::routes();
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/registeredstudents', [HomeController::class, 'show'])->name('registering-students');
 
-Route::resource('rooms', RoomController::class);
-Route::post('/enroll', [EnrollmentController::class, 'enrollUser'])->name('enroll.user');
+Route::middleware(['auth', 'can:isStaff'])->group(function () {
+    Route::resource('rooms', RoomController::class);
+    Route::post('/enroll', [EnrollmentController::class, 'enrollUser'])->name('enroll.user');
+});
 
 
 //Route::get('/notifications/{id}/mark-as-read', [HomeController::class, 'markNotificationAsRead'])->name('notifications.markAsRead');
